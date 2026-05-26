@@ -66,7 +66,7 @@ def run_tournament():
                    line += str(domain.utility_functions[1].get_utility(agreement))
                 
                 else:
-                    line += "NO"
+                    line += "NO;"
                     line += str(domain.reservation_values[0]) + ";"
                     line += str(domain.reservation_values[1])
 
