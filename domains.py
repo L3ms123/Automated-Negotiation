@@ -187,19 +187,21 @@ def load_domain_from_folder(folderpath:str) -> NegotiationDomain:
 
 
 
-def load_util_function_from_file(path_to_json_file:str) -> list:   
-    
-    ## TODO: for each attribute, check that it is indeed present in the json and, if not, raise an exception.
-
+def load_util_function_from_file(path_to_json_file:str) -> list:
 
     with open(path_to_json_file) as f:
-        
+
         json_file_as_dictionary = json.load(f)
 
         # 1. Parse the domain name
+        if "domain_name" not in json_file_as_dictionary:
+            raise Exception("Missing required attribute 'domain_name' in JSON file: " + path_to_json_file)
         domain_name:str = json_file_as_dictionary.get("domain_name")
 
         #2. Parse all issues and their corresponding weights and evaluation functions.
+        if "issues" not in json_file_as_dictionary:
+            raise Exception("Missing required attribute 'issues' in JSON file: " + path_to_json_file)
+
         issues:list[Issue] = []
         weights:list[float] = []
         evaluation_functions:list[EvaluationFunction] = []
@@ -207,19 +209,27 @@ def load_util_function_from_file(path_to_json_file:str) -> list:
         for issue_as_dictionary in json_file_as_dictionary.get("issues"):
 
             # 2a. Parse the name of the issue.
+            if "issue_name" not in issue_as_dictionary:
+                raise Exception("Missing required attribute 'issue_name' in issue in JSON file: " + path_to_json_file)
             issue_name = issue_as_dictionary.get("issue_name")
 
             # 2b. Parse the list of options of this issue.
-            options_as_dict = issue_as_dictionary.get("options")         
+            if "options" not in issue_as_dictionary:
+                raise Exception("Missing required attribute 'options' in issue '" + issue_name + "' in JSON file: " + path_to_json_file)
+            options_as_dict = issue_as_dictionary.get("options")
 
             # 2c. From each object in this list parse the name of the option itself and its evaluation.
             options:list[str] = []
             evaluations:list[float] = []
             for option_as_dict in options_as_dict:
-                
+
+                if "option" not in option_as_dict:
+                    raise Exception("Missing required attribute 'option' in issue '" + issue_name + "' in JSON file: " + path_to_json_file)
                 option:str = option_as_dict.get("option")
                 options.append(option)
 
+                if "evaluation" not in option_as_dict:
+                    raise Exception("Missing required attribute 'evaluation' for option '" + option + "' in issue '" + issue_name + "' in JSON file: " + path_to_json_file)
                 evaluation = float(option_as_dict.get("evaluation"))
                 evaluations.append(evaluation)
 
@@ -228,6 +238,8 @@ def load_util_function_from_file(path_to_json_file:str) -> list:
             issues.append(issue)
 
             # 2e. Parse the issue weight.
+            if "issue_weight" not in issue_as_dictionary:
+                raise Exception("Missing required attribute 'issue_weight' in issue '" + issue_name + "' in JSON file: " + path_to_json_file)
             issue_weight = float(issue_as_dictionary.get("issue_weight"))
             weights.append(issue_weight)
 
@@ -241,8 +253,10 @@ def load_util_function_from_file(path_to_json_file:str) -> list:
 
         # Create the UtilityFunction object.
         linear_utility_function = LinearUtilityFunction(weights,evaluation_functions)
-        
+
         # Parse the reservation value
+        if "reservation_value" not in json_file_as_dictionary:
+            raise Exception("Missing required attribute 'reservation_value' in JSON file: " + path_to_json_file)
         rv = float(json_file_as_dictionary.get("reservation_value"))
 
         return [domain_name, offer_space, linear_utility_function, rv]
