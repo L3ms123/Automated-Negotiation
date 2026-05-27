@@ -89,14 +89,14 @@ def generate_utility_Functions(offer_space:OfferSpace, max_utility_sum:float, st
     # \sum_i  max {w_1^i , w_2^i} <= max_utility_sum
     # where the sum is taken over all issues i.
     
-    sum_max_weights = max_utility_sum + 1
-    for attempts in range(10_000):
+    success = False
+    for _ in range(10_000):
 
-        # 1a. Generate the weights.
-        if attempts % 100 == 0:
-            weights1 = generate_random_weights(num_issues)
-            weights2 = generate_random_weights(num_issues)
-            
+        # 1a. Generate fresh weights every iteration. The original code only regenerated
+        # every 100 attempts, which wasted 99/100 of the retry budget on identical inputs.
+        weights1 = generate_random_weights(num_issues)
+        weights2 = generate_random_weights(num_issues)
+
         # 1b. Ensure the weights are small enough:
 
         # for each issue, calculate the heighest of the two weights.
@@ -110,15 +110,10 @@ def generate_utility_Functions(offer_space:OfferSpace, max_utility_sum:float, st
 
 
         # 1c. For each issue i calculate the number M_i.
-        # The formula below to determine M_i is chosen such that it obviously satisfies condition 1)
-        # Note that it only satisfies condition 2) if max_utility_sum / sum_max_weights > 1. That is, if sum_max_weights < max_utility_sum.
-        # Indeed, in the previous step we made sure that that condition holds.
         max_util_sum_per_issue = [max_utility_sum * (max_weights[i]/sum_max_weights) for i in range(num_issues)]
 
 
-        # 1d. Ensure the weights are large enough:
-        # In case the maximum util-sum is a strict upper bound, then this is necssesary to guarantee that
-        # the upper bound can indeed be attained.
+        # 1d. Ensure the weights are large enough (only relevant when 'strict').
         all_are_large_enough = True
         if strict:
             for i in range(num_issues):
@@ -127,10 +122,14 @@ def generate_utility_Functions(offer_space:OfferSpace, max_utility_sum:float, st
                     break
 
         if all_are_large_enough:
+            success = True
             break
 
-    if attempts >= 10_000:
-        raise Exception("Something is wrong. Can't satisfy the max_utility_sum constraint.")
+    if not success:
+        raise Exception(
+            f"Could not satisfy max_utility_sum={max_utility_sum} for {num_issues} issues after 10000 attempts. "
+            f"Try a larger max_utility_sum, fewer issues, or set strict=False."
+        )
 
 
     eval_functions_1 = [] # Stores, for each issue, the evaluation function of agent 1.
@@ -303,61 +302,45 @@ def generate_offer_space(issue_sizes:list[int]) -> OfferSpace:
 
 
 
-def _inner_product(w:list[float], v:list[float]):
-    return w[0]*v[0] + w[1]*v[1]
-
 def _norm(a):
     return math.sqrt(a[0]**2 + a[1]**2)
 
 def _find_v(w1:float, w2:float, desired_inner_product:float):
 
-    w = [w1, w2]
-    target = [0.5, 0.5]
+    c = desired_inner_product
+    eps = 1e-9
 
-    # Feasibility check
-    if desired_inner_product < 0 or desired_inner_product > w1 + w2:
-        raise ValueError("No solution exists within [0,1]^2")
+    # Feasibility: the line w·v = c must intersect [0,1]^2.
+    if c < -eps or c > w1 + w2 + eps:
+        raise ValueError(f"No solution exists within [0,1]^2 for w=({w1}, {w2}), c={c}")
 
-    # Handle zero vector
+    # Degenerate case: both weights zero -> the constraint is either 0=c (trivially any v) or infeasible.
     if abs(w1) < 1e-12 and abs(w2) < 1e-12:
-        raise ValueError("No solution exists")
+        raise ValueError("No solution exists: both weights are zero.")
 
-    # Projection of (0.5,0.5) onto line w·v = c
-    w_dot_w = _inner_product(w, w)
-    lambda_ = (_inner_product(w, target) - desired_inner_product) / w_dot_w
-    v = [target[0] - lambda_ * w[0],
-            target[1] - lambda_ * w[1]]
-
-    # Clip to [0,1]
-    v = [min(1, max(0, v[0])), min(1, max(0, v[1]))]
-
-    # Check if still satisfies constraint
-    if abs(_inner_product(w, v) - desired_inner_product) < 1e-9:
-        return v
-
+    # Enumerate the intersections of the line w·v = c with the four edges of [0,1]^2.
+    # For any feasible (w1, w2, c) at least one of these is guaranteed to be valid.
     candidates = []
 
-    # Fix v1 = 0 or 1
-    for v1 in [0.0, 1.0]:
-        if abs(w2) > 1e-12:
-            v2 = (desired_inner_product - w1 * v1) / w2
-            if 0 <= v2 <= 1:
-                candidates.append([v1, v2])
+    # Edges v1 = 0 and v1 = 1
+    if abs(w2) > 1e-12:
+        for v1 in (0.0, 1.0):
+            v2 = (c - w1 * v1) / w2
+            if -eps <= v2 <= 1 + eps:
+                candidates.append([v1, min(1.0, max(0.0, v2))])
 
-    # Fix v2 = 0 or 1
-    for v2 in [0.0, 1.0]:
-        if abs(w1) > 1e-12:
-            v1 = (desired_inner_product - w2 * v2) / w1
-            if 0 <= v1 <= 1:
-                candidates.append([v1, v2])
+    # Edges v2 = 0 and v2 = 1
+    if abs(w1) > 1e-12:
+        for v2 in (0.0, 1.0):
+            v1 = (c - w2 * v2) / w1
+            if -eps <= v1 <= 1 + eps:
+                candidates.append([min(1.0, max(0.0, v1)), v2])
 
-    # Include clipped projection as fallback
-    candidates.append(v)
+    if not candidates:
+        raise ValueError(f"_find_v: no boundary intersection found for w=({w1}, {w2}), c={c}")
 
-    # Pick closest to (0.5,0.5)
-    best = min(candidates, key=lambda x: _norm([x[0] - 0.5, x[1] - 0.5]))
-
-    return best
+    # Pick the candidate closest to (0.5, 0.5) so the option is balanced for both agents.
+    return min(candidates, key=lambda v: _norm([v[0] - 0.5, v[1] - 0.5]))
 
 
 
