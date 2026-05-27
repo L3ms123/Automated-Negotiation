@@ -163,8 +163,14 @@ def _generate_eval_functions(issue:Issue, weight1:float, weight2:float, max_inne
     
     # Pick an option for which the maximum inner product will be exactly attained (in case strict == True)
     if strict:
-        max_option_index = random.randint(1,issue_size-2)
-        # TODO: handle the case that issue_size == 2
+        if issue_size == 2:
+            # When issue_size == 2, we only have 2 options (indices 0 and 1).
+            # With only 2 options, we can only have the extremes (v1=0,v2=1) and (v1=1,v2=0).
+            # There is no space for an intermediate point to exactly reach max_inner_product.
+            # Therefore, we cannot satisfy the strict constraint.
+            raise Exception("Cannot satisfy 'strict' constraint when issue_size == 2. Need at least 3 options to have an intermediate point that reaches the exact maximum inner product.")
+
+        max_option_index = random.randint(1, issue_size-2)
 
         # If v1 and v2 can each not be greater than 1, then the maximum 'inner product' we can generate equals w1 * v1 + w2 *v2 = w1 + w2.
         # So, if this is still smaller than the desired inner product, then we have a problem.

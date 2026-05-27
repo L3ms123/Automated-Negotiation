@@ -1,0 +1,9 @@
+Agent;Domain ID;Domain;Score;Util on Agreement;Agreement Rate;num_issues;competitiveness;strict
+AdaptiveAgent;0;Car Sale;0.7875;0.7875;100.00%;2;1.5000;NO
+MiCROAgent;0;Car Sale;0.7750;0.7750;100.00%;2;1.5000;NO
+RandomAgent;0;Car Sale;0.3375;0.3375;100.00%;2;1.5000;NO
+TimeBasedAgent;0;Car Sale;0.7500;0.7500;100.00%;2;1.5000;NO
+AdaptiveAgent;1;movie date;0.8481;0.8481;100.00%;3;1.6350;NO
+MiCROAgent;1;movie date;0.8300;0.8300;100.00%;3;1.6350;NO
+RandomAgent;1;movie date;0.5069;0.5069;100.00%;3;1.6350;NO
+TimeBasedAgent;1;movie date;0.7600;0.7600;100.00%;3;1.6350;NO
