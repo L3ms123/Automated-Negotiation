@@ -6,7 +6,7 @@ import random
 from typing import Callable
 
 from analyze_tournament_v2 import run_full_analysis
-from agents import Agent, RandomAgent, AdaptiveAgent, MiCROAgent, TimeBasedAgent
+from agents import Agent,RandomAgent,AdaptiveAgent,BalancedAdaptiveAgent,MiCROAgent,MiCROAgentWithReproposing,TimeBasedAgent,BalancedTimeBasedAgent
 import domains
 import nego_simulator
 from opponent_strategy_models import OpponentStrategyModel, SimpleOpponentStrategyModel
@@ -270,10 +270,13 @@ def build_default_agent_configs() -> list[AgentConfig]:
     """
 
     return [
-        make_random_agent_config("RandomAgent"),
-        make_time_based_agent_config("TimeBasedAgent"),
+        #make_random_agent_config("RandomAgent"),
         make_adaptive_agent_config("AdaptiveAgent"),
         make_micro_agent_config("MiCROAgent"),
+        make_time_based_agent_config("TimeBasedAgent"),
+        make_balanced_time_based_agent_config("BalancedTimeBasedAgent"),
+        make_balanced_adaptive_agent_config("BalancedAdaptiveAgent"),
+        make_micro_reproposing_agent_config("MiCROAgentWithReproposing"),
     ]
 
 
@@ -367,6 +370,95 @@ def make_adaptive_agent_config(
         )
 
     return AgentConfig(name=name, factory=adaptive_factory)
+
+def make_balanced_time_based_agent_config(
+    name: str = "BalancedTimeBasedAgent",
+    init_value: float = 1,
+    target_value: float | None = None,
+    concession_param: float = 0.5,
+    opponent_utility_model_factory: OpponentUtilityModelFactory | None = None,
+) -> AgentConfig:
+    def default_opp_utility_factory(domain, role_index):
+        opponent_util_function = domain.utility_functions[1 - role_index]
+        return DummyOpponentUtilityModel(domain.offer_space, opponent_util_function)
+
+    opp_utility_factory = opponent_utility_model_factory or default_opp_utility_factory
+
+    def factory(domain, role_index):
+        util_function = domain.utility_functions[role_index]
+        rv = domain.reservation_values[role_index]
+        configured_target_value = target_value if target_value is not None else rv
+        opp_model = opp_utility_factory(domain, role_index)
+
+        return BalancedTimeBasedAgent(
+            domain.offer_space,
+            util_function,
+            rv,
+            role_index,
+            opp_model,
+            init_value,
+            configured_target_value,
+            concession_param,
+            name,
+        )
+
+    return AgentConfig(name=name, factory=factory)
+
+
+def make_balanced_adaptive_agent_config(
+    name: str = "BalancedAdaptiveAgent",
+    init_value: float = 1,
+    minimum_target_value: float | None = None,
+    concession_param: float = 0.5,
+    opponent_utility_model_factory: OpponentUtilityModelFactory | None = None,
+    opponent_strategy_model_factory: OpponentStrategyModelFactory | None = None,
+) -> AgentConfig:
+    def default_opp_utility_factory(domain, role_index):
+        opponent_util_function = domain.utility_functions[1 - role_index]
+        return DummyOpponentUtilityModel(domain.offer_space, opponent_util_function)
+
+    def default_opp_strategy_factory(domain, role_index):
+        util_function = domain.utility_functions[role_index]
+        return SimpleOpponentStrategyModel(domain.offer_space, util_function)
+
+    opp_utility_factory = opponent_utility_model_factory or default_opp_utility_factory
+    opp_strategy_factory = opponent_strategy_model_factory or default_opp_strategy_factory
+
+    def factory(domain, role_index):
+        util_function = domain.utility_functions[role_index]
+        rv = domain.reservation_values[role_index]
+        configured_minimum_target_value = minimum_target_value if minimum_target_value is not None else rv
+        opp_util_model = opp_utility_factory(domain, role_index)
+        opp_strategy_model = opp_strategy_factory(domain, role_index)
+
+        return BalancedAdaptiveAgent(
+            domain.offer_space,
+            util_function,
+            rv,
+            role_index,
+            opp_util_model,
+            opp_strategy_model,
+            init_value,
+            configured_minimum_target_value,
+            concession_param,
+            name,
+        )
+
+    return AgentConfig(name=name, factory=factory)
+
+def make_micro_reproposing_agent_config(name: str = "MiCROAgentWithReproposing") -> AgentConfig:
+    def factory(domain, role_index):
+        util_function = domain.utility_functions[role_index]
+        rv = domain.reservation_values[role_index]
+        return MiCROAgentWithReproposing(
+            domain.offer_space,
+            util_function,
+            rv,
+            role_index,
+            name,
+        )
+
+    return AgentConfig(name=name, factory=factory)
 
 
 if __name__ == "__main__":
