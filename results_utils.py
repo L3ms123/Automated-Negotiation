@@ -29,6 +29,10 @@ def analysis_csv_path(run_dir: Path, tournament_name: str, section: str) -> Path
     return run_dir / f"{tournament_name} - {section}.csv"
 
 
+def agent_configs_csv_path(run_dir: Path, tournament_name: str) -> Path:
+    return run_dir / f"{tournament_name} - agent_configs.csv"
+
+
 def resolve_tournament_run(csv_file: str | Path) -> tuple[Path, Path, str]:
     """
     Resolve tournament run directory, CSV path, and tournament name.
