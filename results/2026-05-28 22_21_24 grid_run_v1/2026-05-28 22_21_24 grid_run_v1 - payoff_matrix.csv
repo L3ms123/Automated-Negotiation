@@ -1,0 +1,4 @@
+;AdaptiveAgent_simple;AdaptiveAgent_tuned_demanding;AdaptiveAgent_tuned_soft
+AdaptiveAgent_simple;(0.593,0.593);(0.469,0.731);(0.714,0.496)
+AdaptiveAgent_tuned_demanding;(0.731,0.469);(0.599,0.599);(0.741,0.449)
+AdaptiveAgent_tuned_soft;(0.496,0.714);(0.449,0.741);(0.611,0.611)

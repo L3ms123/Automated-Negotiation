@@ -10,7 +10,12 @@ from agents import (
     RandomAgent,
     TimeBasedAgent,
 )
-from opponent_strategy_models import SimpleOpponentStrategyModel
+
+from opponent_strategy_models import (
+    SimpleOpponentStrategyModel,
+    RegressionOpponentStrategyModel,
+    TunedSimpleOpponentStrategyModel,
+)
 from opponent_utility_models import DummyOpponentUtilityModel, FrequencyAnalysis
 from tournament_v2 import AgentConfig
 
@@ -21,7 +26,6 @@ def _agent_inputs(domain: domains.NegotiationDomain, role_index: int):
         domain.utility_functions[role_index],
         domain.reservation_values[role_index],
     )
-
 
 def _opponent_utility_model(
     domain: domains.NegotiationDomain,
@@ -41,11 +45,18 @@ def _opponent_strategy_model(
     role_index: int,
     model: str,
 ):
+    my_utility = domain.utility_functions[role_index]
     if model == "simple":
-        my_utility = domain.utility_functions[role_index]
         return SimpleOpponentStrategyModel(domain.offer_space, my_utility)
-    raise ValueError("Unknown opponent strategy model. Use 'simple'.")
-
+    if model == "regression":
+        return RegressionOpponentStrategyModel(domain.offer_space, my_utility)
+    if model == "tuned_demanding":
+        return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=2.0)
+    if model == "tuned_soft":
+        return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=0.5)
+    raise ValueError(
+        "Unknown opponent strategy model. Use 'simple', 'regression', 'tuned_demanding', or 'tuned_soft'."
+    )
 
 def make_random_agent(name: str = "RandomAgent") -> AgentConfig:
     def factory(domain: domains.NegotiationDomain, role_index: int):
