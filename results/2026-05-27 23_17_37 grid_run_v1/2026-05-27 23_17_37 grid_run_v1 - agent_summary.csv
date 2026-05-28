@@ -1,0 +1,5 @@
+Agent;Score;Util on Agreement;Agreement Rate;Std Err
+MiCROAgent;0.7674;0.7730;88.61%;0.0139
+AdaptiveAgent;0.7525;0.7777;89.86%;0.0128
+TimeBasedAgent;0.6853;0.6821;94.03%;0.0136
+RandomAgent;0.2714;0.2704;98.80%;0.0128
