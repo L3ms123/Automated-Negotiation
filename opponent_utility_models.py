@@ -135,7 +135,7 @@ class FrequencyAnalysis(OpponentUtilityModel):
         ## Now, use the frequency table to create a new approximation of the opponent's utility function.
 
 
-            # First, estimate the weights of the opponent's utility function.
+        # First, estimate the weights of the opponent's utility function.
         approx_weights = []
 
         for i in range(self.num_issues):
@@ -149,7 +149,7 @@ class FrequencyAnalysis(OpponentUtilityModel):
             approx_weights.append(max_freq / self.num_received_proposals)
 
 
-            # Next, estimate the opponent's evaluation functions.
+        # Next, estimate the opponent's evaluation functions.
         approx_evaluation_functions = []
         for i in range(self.num_issues):
             issue = self.offer_space.issues[i]
@@ -170,3 +170,69 @@ class FrequencyAnalysis(OpponentUtilityModel):
     def get_approximate_utility_function(self) -> LinearUtilityFunction|None:
         """Returns None if we have not received any proposals yet."""
         return self.approximate_utility_function
+
+
+class ImprovedFrequencyAnalysis(FrequencyAnalysis):
+
+    """
+    Improved frequency-based opponent utility model. It keeps the same idea as
+    FrequencyAnalysis (learn the opponent's preferences from how often they propose
+    each option) but makes two refinements:
+
+      1. Each option is scored as freq[option] / (highest freq in that issue)
+
+      2. Each time the opponent keeps the same value for an issue between two consecutive
+         offers, that issue's weight is increased
+    """
+
+    def __init__(self, offer_space: OfferSpace):
+        super().__init__(offer_space)
+
+        # Importance score per issue (stability heuristic). Start at 1 so that,
+        # before any evidence, all issues are weighted equally rather than zero.
+        self.issue_weight_scores = [1.0] * self.num_issues
+
+        # The previous offer received, used to detect issues whose value stayed the same.
+        self.previous_offer = None
+
+    def update(self, received_offer, time: float) -> None:
+
+        self.num_received_proposals += 1
+
+        # Update the frequency table (same as the parent).
+        for i in range(self.num_issues):
+            issue = self.offer_space.issues[i]
+            for o in range(len(issue.options)):
+                if received_offer[i] == issue.options[o]:
+                    self.freq_table[i][o] += 1
+
+        # Reward issues whose value did not change
+        # between the previous offer and this one.
+        if self.previous_offer is not None:
+            for i in range(self.num_issues):
+                if received_offer[i] == self.previous_offer[i]:
+                    self.issue_weight_scores[i] += 1
+        self.previous_offer = received_offer
+
+        # Rebuild the approximate utility function.
+        self.approximate_utility_function = self._build_utility_function()
+
+    def _build_utility_function(self) -> LinearUtilityFunction:
+
+        # Per-issue normalised evaluations: the favourite option of each issue -> 1.0.
+        approx_evaluation_functions = []
+        for i in range(self.num_issues):
+            issue = self.offer_space.issues[i]
+
+            max_freq = max(self.freq_table[i])
+            if max_freq == 0:
+                max_freq = 1  # no proposals seen yet for this issue; avoid division by zero.
+
+            evaluations = [count / max_freq for count in self.freq_table[i]]
+            approx_evaluation_functions.append(EvaluationFunction(issue, evaluations))
+
+        # Normalised stability-based weights (sum to 1).
+        total_score = sum(self.issue_weight_scores)
+        approx_weights = [score / total_score for score in self.issue_weight_scores]
+
+        return LinearUtilityFunction(approx_weights, approx_evaluation_functions)

@@ -16,7 +16,7 @@ from opponent_strategy_models import (
     RegressionOpponentStrategyModel,
     TunedSimpleOpponentStrategyModel,
 )
-from opponent_utility_models import DummyOpponentUtilityModel, FrequencyAnalysis
+from opponent_utility_models import DummyOpponentUtilityModel, FrequencyAnalysis, ImprovedFrequencyAnalysis
 from tournament_v2 import AgentConfig
 
 
@@ -37,7 +37,9 @@ def _opponent_utility_model(
         return DummyOpponentUtilityModel(domain.offer_space, opponent_utility)
     if model == "frequency":
         return FrequencyAnalysis(domain.offer_space)
-    raise ValueError("Unknown opponent utility model. Use 'dummy' or 'frequency'.")
+    if model == "frequency_improved":
+        return ImprovedFrequencyAnalysis(domain.offer_space)
+    raise ValueError("Unknown opponent utility model. Use 'dummy', 'frequency', or 'frequency_improved'.")
 
 
 def _opponent_strategy_model(

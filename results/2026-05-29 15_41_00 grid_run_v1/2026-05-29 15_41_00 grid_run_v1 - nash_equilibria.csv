@@ -1,0 +1,4 @@
+Agent;Self-play utility;Is symmetric Nash equilibrium
+Adaptive_dummy;0.6029;NO
+Adaptive_freq_improved;0.6066;YES
+Adaptive_frequency;0.6090;NO

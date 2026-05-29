@@ -1,0 +1,7 @@
+Agent;Score;Util on Agreement;Agreement Rate;Std Err
+BalancedAdaptiveAgent_tuned_demanding;0.6959;0.7025;98.89%;0.0222
+AdaptiveAgent_tuned_demanding;0.6685;0.6708;99.72%;0.0247
+BalancedAdaptiveAgent_simple;0.6081;0.6149;97.78%;0.0241
+AdaptiveAgent_simple;0.5791;0.5791;100.00%;0.0271
+BalancedAdaptiveAgent_tuned_soft;0.5687;0.5782;96.67%;0.0244
+AdaptiveAgent_tuned_soft;0.5267;0.5267;99.72%;0.0274

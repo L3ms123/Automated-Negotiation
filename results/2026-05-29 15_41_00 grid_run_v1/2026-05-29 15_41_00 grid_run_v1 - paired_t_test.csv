@@ -1,0 +1,4 @@
+High agent;Low agent;p-value;Note
+Adaptive_freq_improved;Adaptive_frequency;0.457338;
+Adaptive_freq_improved;Adaptive_dummy;0.214045;
+Adaptive_frequency;Adaptive_dummy;0.244810;

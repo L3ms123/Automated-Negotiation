@@ -35,6 +35,30 @@ NUM_GENERATED_DOMAINS = 10
 
 # Comment out, duplicate, or edit these lines to choose the tournament agents.
 AGENT_CONFIGS: list[AgentConfig] = [
+    make_balanced_adaptive_agent(
+        name="BalancedAdaptiveAgent_simple",
+        init_value=1.0,
+        minimum_target_value=None,
+        concession_param=0.6,
+        opponent_utility_model="dummy",
+        opponent_strategy_model="simple",
+    ),
+    make_balanced_adaptive_agent(
+        name="BalancedAdaptiveAgent_tuned_demanding",
+        init_value=1.0,
+        minimum_target_value=None,
+        concession_param=0.6,
+        opponent_utility_model="dummy",
+        opponent_strategy_model="tuned_demanding",
+    ),
+    make_balanced_adaptive_agent(
+        name="BalancedAdaptiveAgent_tuned_soft",
+        init_value=1.0,
+        minimum_target_value=None,
+        concession_param=0.6,
+        opponent_utility_model="dummy",
+        opponent_strategy_model="tuned_soft",
+    ),
     make_adaptive_agent(
         name="AdaptiveAgent_simple",
         init_value=1.0,

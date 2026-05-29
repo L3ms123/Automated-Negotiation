@@ -1,0 +1,16 @@
+High agent;Low agent;p-value;Note
+BalancedAdaptiveAgent_tuned_demanding;AdaptiveAgent_tuned_demanding;0.098629;
+BalancedAdaptiveAgent_tuned_demanding;BalancedAdaptiveAgent_simple;0.000007;
+BalancedAdaptiveAgent_tuned_demanding;AdaptiveAgent_simple;0.000002;
+BalancedAdaptiveAgent_tuned_demanding;BalancedAdaptiveAgent_tuned_soft;0.000000;
+BalancedAdaptiveAgent_tuned_demanding;AdaptiveAgent_tuned_soft;0.000000;
+AdaptiveAgent_tuned_demanding;BalancedAdaptiveAgent_simple;0.004571;
+AdaptiveAgent_tuned_demanding;AdaptiveAgent_simple;0.000150;
+AdaptiveAgent_tuned_demanding;BalancedAdaptiveAgent_tuned_soft;0.000019;
+AdaptiveAgent_tuned_demanding;AdaptiveAgent_tuned_soft;0.000000;
+BalancedAdaptiveAgent_simple;AdaptiveAgent_simple;0.096311;
+BalancedAdaptiveAgent_simple;BalancedAdaptiveAgent_tuned_soft;0.011405;
+BalancedAdaptiveAgent_simple;AdaptiveAgent_tuned_soft;0.000488;
+AdaptiveAgent_simple;BalancedAdaptiveAgent_tuned_soft;0.314986;
+AdaptiveAgent_simple;AdaptiveAgent_tuned_soft;0.010031;
+BalancedAdaptiveAgent_tuned_soft;AdaptiveAgent_tuned_soft;0.023012;
