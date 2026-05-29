@@ -1,0 +1,11 @@
+High agent;Low agent;p-value;Note
+BalancedAdaptiveAgent_tunedDemanding_frequencyImproved;MiCROAgent;0.000009;
+BalancedAdaptiveAgent_tunedDemanding_frequencyImproved;BalancedTimeBasedAgent;0.000000;
+BalancedAdaptiveAgent_tunedDemanding_frequencyImproved;TimeBasedAgent;0.000000;
+BalancedAdaptiveAgent_tunedDemanding_frequencyImproved;AdaptiveAgent_regression;0.000000;
+MiCROAgent;BalancedTimeBasedAgent;0.028861;
+MiCROAgent;TimeBasedAgent;0.002923;
+MiCROAgent;AdaptiveAgent_regression;0.000000;
+BalancedTimeBasedAgent;TimeBasedAgent;0.003256;
+BalancedTimeBasedAgent;AdaptiveAgent_regression;0.000591;
+TimeBasedAgent;AdaptiveAgent_regression;0.004844;

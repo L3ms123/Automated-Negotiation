@@ -24,81 +24,50 @@ from tournament_v2 import AgentConfig, DomainEntry, run_tournament_v2
 # Run configuration: edit this section for each experiment.
 # ---------------------------------------------------------------------------
 
-RUN_LABEL = "grid_run_v1"
+RUN_LABEL = "baseline_v2"
 NUM_REPETITIONS = 3
 DEADLINE = 10
 MAX_ROUNDS = float("inf")
 TOURNAMENT_SEED = None
 RUN_ANALYSIS = True
-NUM_GENERATED_DOMAINS = 10
+NUM_GENERATED_DOMAINS = 13
 
 
 # Comment out, duplicate, or edit these lines to choose the tournament agents.
 AGENT_CONFIGS: list[AgentConfig] = [
     make_balanced_adaptive_agent(
-        name="BalancedAdaptiveAgent_simple",
+        name="BalancedAdaptiveAgent_tunedDemanding_frequencyImproved",
         init_value=1.0,
         minimum_target_value=None,
         concession_param=0.6,
-        opponent_utility_model="dummy",
-        opponent_strategy_model="simple",
-    ),
-    make_balanced_adaptive_agent(
-        name="BalancedAdaptiveAgent_tuned_demanding",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="dummy",
-        opponent_strategy_model="tuned_demanding",
-    ),
-    make_balanced_adaptive_agent(
-        name="BalancedAdaptiveAgent_tuned_soft",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="dummy",
-        opponent_strategy_model="tuned_soft",
-    ),
-    make_adaptive_agent(
-        name="AdaptiveAgent_simple",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="dummy",
-        opponent_strategy_model="simple",
-    ),
-    make_adaptive_agent(
-        name="AdaptiveAgent_tuned_demanding",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="dummy",
+        opponent_utility_model="frequency_improved",
         opponent_strategy_model="tuned_demanding",
     ),
     make_adaptive_agent(
-        name="AdaptiveAgent_tuned_soft",
+        name="AdaptiveAgent_regression", 
         init_value=1.0,
         minimum_target_value=None,
         concession_param=0.6,
-        opponent_utility_model="dummy",
-        opponent_strategy_model="tuned_soft",
+        opponent_utility_model="frequency_improved",
+        opponent_strategy_model="regression"
     ),
-    # make_adaptive_agent(name="AdaptiveAgent_regression", concession_param=0.6, opponent_strategy_model="regression"),
-    # make_micro_agent(name="MiCROAgent"),
-    # make_time_based_agent(
-    #     name="TimeBasedAgent",
-    #     init_value=1.0,
-    #     target_value=None,
-    #     concession_param=0.5,
-    #     opponent_utility_model="dummy",
-    # ),
-    # make_balanced_time_based_agent(
-    #     name="BTAgent_c0.5",
-    #     init_value=1.0,
-    #     target_value=None,
-    #     concession_param=0.5,
-    #     opponent_utility_model="dummy",
-    # ),
+    make_micro_reproposing_agent(
+        name="MiCROAgent",
+    ),
+    make_time_based_agent(
+        name="TimeBasedAgent",
+        init_value=1.0,
+        target_value=None,
+        concession_param=0.5,
+        opponent_utility_model="dummy",
+    ),
+    make_balanced_time_based_agent(
+        name="BalancedTimeBasedAgent",
+        init_value=1.0,
+        target_value=None,
+        concession_param=0.5,
+        opponent_utility_model="frequency_improved",
+    ),
     # make_balanced_time_based_agent(
     #     name="BTAgent_c0.4",
     #     init_value=1.0,
