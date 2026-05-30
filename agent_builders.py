@@ -52,10 +52,16 @@ def _opponent_strategy_model(
         return SimpleOpponentStrategyModel(domain.offer_space, my_utility)
     if model == "regression":
         return RegressionOpponentStrategyModel(domain.offer_space, my_utility)
-    if model == "tuned_demanding":
+    if model == "tuned_1.5":
+        return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=1.5)
+    if model == "tuned_2.0":
         return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=2.0)
-    if model == "tuned_soft":
-        return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=0.5)
+    if model == "tuned_2.5":
+        return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=2.5)
+    if model == "tuned_3.0":
+        return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=3.0)
+    if model == "tuned_1.0":
+        return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=1.0)
     raise ValueError(
         "Unknown opponent strategy model. Use 'simple', 'regression', 'tuned_demanding', or 'tuned_soft'."
     )
