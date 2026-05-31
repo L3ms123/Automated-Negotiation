@@ -492,9 +492,8 @@ class BalancedAdaptiveAgent(AdaptiveAgent):
             else:
                 opp_util = approximate_opponent_utility.get_utility(offer)
 
-            # Weighted combination: 0.7 * own utility + 0.3 * opponent utility
             # This balances selfishness with cooperation
-            score = 0.7 * my_util + 0.3 * opp_util
+            score = 0.85 * my_util + 0.15 * opp_util
 
             if score > max_score:
                 max_score = score

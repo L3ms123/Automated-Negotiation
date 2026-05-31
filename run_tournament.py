@@ -34,7 +34,7 @@ DEADLINE = 10
 MAX_ROUNDS = float("inf")
 TOURNAMENT_SEED = None
 RUN_ANALYSIS = True
-NUM_GENERATED_DOMAINS = 13
+NUM_GENERATED_DOMAINS = 15
 
 
 # Comment out, duplicate, or edit these lines to choose the tournament agents.
@@ -43,8 +43,8 @@ AGENT_CONFIGS: list[AgentConfig] = [
     make_balanced_adaptive_agent(
         name='BalancedAdaptiveAgent_tuned3.0_frequencyImproved',
         init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
+        minimum_target_value=0.45,
+        concession_param=0.5,
         opponent_utility_model="frequency_improved",
         opponent_strategy_model="tuned_3.0"
     ),

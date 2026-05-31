@@ -1,0 +1,6 @@
+;AdaptiveAgent_regression;BalancedAdaptiveAgent_tunedDemanding_frequencyImproved;BalancedTimeBasedAgent;MiCROAgent;TimeBasedAgent
+AdaptiveAgent_regression;(0.355,0.355);(0.373,0.697);(0.593,0.371);(0.336,0.340);(0.526,0.314)
+BalancedAdaptiveAgent_tunedDemanding_frequencyImproved;(0.697,0.373);(0.598,0.598);(0.830,0.432);(0.551,0.554);(0.873,0.398)
+BalancedTimeBasedAgent;(0.371,0.593);(0.432,0.830);(0.673,0.673);(0.632,0.709);(0.675,0.674)
+MiCROAgent;(0.340,0.336);(0.554,0.551);(0.709,0.632);(0.585,0.585);(0.716,0.632)
+TimeBasedAgent;(0.314,0.526);(0.398,0.873);(0.674,0.675);(0.632,0.716);(0.675,0.675)
