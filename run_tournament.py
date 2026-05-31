@@ -41,21 +41,21 @@ NUM_GENERATED_DOMAINS = 15
 AGENT_CONFIGS: list[AgentConfig] = [
     # new agent added
     make_balanced_adaptive_agent(
-        name='BalancedAdaptiveAgent_tuned3.0_frequencyImproved',
+        name='BalancedAdaptiveAgent_tunedDemanding_frequencyImproved',
         init_value=1.0,
         minimum_target_value=0.45,
         concession_param=0.5,
         opponent_utility_model="frequency_improved",
-        opponent_strategy_model="tuned_3.0"
+        opponent_strategy_model="tuned_demanding"
     ),
-    make_balanced_adaptive_agent(
-        name="BalancedAdaptiveAgent_tuned2.0_frequencyImproved",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="frequency_improved",
-        opponent_strategy_model="tuned_2.0",
-    ),
+    # make_balanced_adaptive_agent(
+    #     name="BalancedAdaptiveAgent_tuned2.0_frequencyImproved",
+    #     init_value=1.0,
+    #     minimum_target_value=None,
+    #     concession_param=0.6,
+    #     opponent_utility_model="frequency_improved",
+    #     opponent_strategy_model="tuned_2.0",
+    # ),
     make_adaptive_agent(
         name="AdaptiveAgent_regression", 
         init_value=1.0,
@@ -79,7 +79,7 @@ AGENT_CONFIGS: list[AgentConfig] = [
         init_value=1.0,
         target_value=None,
         concession_param=0.5,
-        opponent_utility_model="frequency_improved"
+        opponent_utility_model="frequency_improved" # changed with respoct to baseline v2, was "dummy"
     ),
     # make_balanced_time_based_agent(
     #     name="BTAgent_c0.4",
