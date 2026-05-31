@@ -1,0 +1,8 @@
+Agent;Self-play utility;Is symmetric Nash equilibrium
+AdaptiveAgent_regression;0.2570;NO
+AdaptiveAgent_tuned3.0;0.5559;NO
+AdaptiveAgent_tuned3.0_frequencyImproved;0.5991;YES
+BalancedAdaptiveAgent_tuned2.0_frequencyImproved;0.4499;NO
+BalancedTimeBasedAgent;0.6078;NO
+MiCROAgentWithReproposing;0.5124;NO
+TimeBasedAgent;0.6035;NO

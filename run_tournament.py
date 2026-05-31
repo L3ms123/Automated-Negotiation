@@ -28,13 +28,13 @@ from tournament_v2 import AgentConfig, DomainEntry, run_tournament_v2
 # Run configuration: edit this section for each experiment.
 # ---------------------------------------------------------------------------
 
-RUN_LABEL = "baseline_v4"
+RUN_LABEL = "baseline_short"
 NUM_REPETITIONS = 3
 DEADLINE = 10
 MAX_ROUNDS = float("inf")
 TOURNAMENT_SEED = None
 RUN_ANALYSIS = True
-NUM_GENERATED_DOMAINS = 15
+NUM_GENERATED_DOMAINS = 5
 
 
 # Comment out, duplicate, or edit these lines to choose the tournament agents.
