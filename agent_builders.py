@@ -63,7 +63,7 @@ def _opponent_strategy_model(
     if model == "tuned_1.0":
         return TunedSimpleOpponentStrategyModel(domain.offer_space, my_utility, concession_exponent=1.0)
     raise ValueError(
-        "Unknown opponent strategy model. Use 'simple', 'regression', 'tuned_demanding', or 'tuned_soft'."
+        "Unknown opponent strategy model. Use 'simple', 'regression', 'tuned_1.0', 'tuned_1.5', 'tuned_2.0', 'tuned_2.5' or 'tuned_3.0'."
     )
 
 def make_random_agent(name: str = "RandomAgent") -> AgentConfig:

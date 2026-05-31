@@ -30,7 +30,7 @@ from tournament_v2 import AgentConfig, DomainEntry, run_tournament_v2
 # Run configuration: edit this section for each experiment.
 # ---------------------------------------------------------------------------
 
-RUN_LABEL = "beta_experiment"
+RUN_LABEL = "experiment_v1"
 NUM_REPETITIONS = 3
 DEADLINE = 10
 MAX_ROUNDS = float("inf")
@@ -40,43 +40,7 @@ NUM_GENERATED_DOMAINS = 5
 
 
 # Comment out, duplicate, or edit these lines to choose the tournament agents.
-# Beta experiment: five AdaptiveAgents differing only in the concession_exponent
-# of the TunedSimpleOpponentStrategyModel (beta = 1.0, 1.5, 2.0, 2.5, 3.0). All
-# share frequency_improved as the opponent utility model and concession_param=0.6,
-# so any score difference is attributable purely to beta.
 AGENT_CONFIGS: list[AgentConfig] = [
-    make_adaptive_agent(
-        name="AdaptiveAgent_tuned1.0",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="frequency_improved",
-        opponent_strategy_model="tuned_1.0",
-    ),
-    make_adaptive_agent(
-        name="AdaptiveAgent_tuned1.5",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="frequency_improved",
-        opponent_strategy_model="tuned_1.5",
-    ),
-    make_adaptive_agent(
-        name="AdaptiveAgent_tuned2.0",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="frequency_improved",
-        opponent_strategy_model="tuned_2.0",
-    ),
-    make_adaptive_agent(
-        name="AdaptiveAgent_tuned2.5",
-        init_value=1.0,
-        minimum_target_value=None,
-        concession_param=0.6,
-        opponent_utility_model="frequency_improved",
-        opponent_strategy_model="tuned_2.5",
-    ),
     make_adaptive_agent(
         name="AdaptiveAgent_tuned3.0",
         init_value=1.0,
@@ -85,39 +49,40 @@ AGENT_CONFIGS: list[AgentConfig] = [
         opponent_utility_model="frequency_improved",
         opponent_strategy_model="tuned_3.0",
     ),
+    make_micro_reproposing_agent(
+        name="MiCROAgentWithReproposing",
+    ),
+    make_random_agent(
+        name="RandomAgent",
+    ),
     # Previously-tested agents in this file (kept commented for quick re-runs):
-    # make_balanced_adaptive_agent(
-    #     name="BalancedAdaptiveAgent_tunedDemanding_frequencyImproved",
-    #     init_value=1.0,
-    #     minimum_target_value=None,
-    #     concession_param=0.6,
-    #     opponent_utility_model="frequency_improved",
-    #     opponent_strategy_model="tuned_2.0",
-    # ),
-    # make_adaptive_agent(
-    #     name="AdaptiveAgent_regression",
-    #     init_value=1.0,
-    #     minimum_target_value=None,
-    #     concession_param=0.6,
-    #     opponent_utility_model="frequency_improved",
-    #     opponent_strategy_model="regression",
-    # ),
-    # make_micro_reproposing_agent(name="MiCROAgentWithReproposing"),
+    # make_balanced_adaptive_agent(name="BalancedAdaptiveAgent_tuned3.0",
+    #                              concession_param=0.6,
+    #                              opponent_utility_model="frequency_improved",
+    #                              opponent_strategy_model="tuned_3.0"),
+    # make_adaptive_agent(name="AdaptiveAgent_tuned4.0", concession_param=0.6,
+    #                     opponent_utility_model="frequency_improved", opponent_strategy_model="tuned_4.0"),
+    # make_balanced_adaptive_agent(name="BalancedAdaptiveAgent_tuned4.0", concession_param=0.6,
+    #                              opponent_utility_model="frequency_improved", opponent_strategy_model="tuned_4.0"),
+    # make_balanced_adaptive_agent(name="BadgerAgent", minimum_target_value=0.3,
+    #                              concession_param=0.4, opponent_utility_model="frequency_improved",
+    #                              opponent_strategy_model="tuned_3.0"),
+    # Previously tested in this file (kept commented for quick re-runs):
+    # make_adaptive_agent(name="AdaptiveAgent_tuned1.0", concession_param=0.6,
+    #                     opponent_utility_model="frequency_improved", opponent_strategy_model="tuned_1.0"),
+    # make_adaptive_agent(name="AdaptiveAgent_tuned1.5", concession_param=0.6,
+    #                     opponent_utility_model="frequency_improved", opponent_strategy_model="tuned_1.5"),
+    # make_adaptive_agent(name="AdaptiveAgent_tuned2.0", concession_param=0.6,
+    #                     opponent_utility_model="frequency_improved", opponent_strategy_model="tuned_2.0"),
+    # make_adaptive_agent(name="AdaptiveAgent_tuned2.5", concession_param=0.6,
+    #                     opponent_utility_model="frequency_improved", opponent_strategy_model="tuned_2.5"),
+    # make_adaptive_agent(name="AdaptiveAgent_regression", concession_param=0.6,
+    #                     opponent_utility_model="frequency_improved", opponent_strategy_model="regression"),
     # make_micro_agent(name="MiCROAgent"),
-    # make_time_based_agent(
-    #     name="TimeBasedAgent",
-    #     init_value=1.0,
-    #     target_value=None,
-    #     concession_param=0.5,
-    #     opponent_utility_model="dummy",
-    # ),
-    # make_balanced_time_based_agent(
-    #     name="BalancedTimeBasedAgent",
-    #     init_value=1.0,
-    #     target_value=None,
-    #     concession_param=0.5,
-    #     opponent_utility_model="frequency_improved",
-    # ),
+    # make_time_based_agent(name="TimeBasedAgent", concession_param=0.5,
+    #                       opponent_utility_model="frequency_improved"),
+    # make_balanced_time_based_agent(name="BalancedTimeBasedAgent", concession_param=0.5,
+    #                                opponent_utility_model="frequency_improved"),
     # make_random_agent(name="RandomAgent"),
 ]
 
