@@ -1,4 +1,0 @@
-High agent;Low agent;p-value;Note
-AdaptiveAgent_tuned_demanding;AdaptiveAgent_simple;0.016008;
-AdaptiveAgent_tuned_demanding;AdaptiveAgent_tuned_soft;0.000427;
-AdaptiveAgent_simple;AdaptiveAgent_tuned_soft;0.042847;

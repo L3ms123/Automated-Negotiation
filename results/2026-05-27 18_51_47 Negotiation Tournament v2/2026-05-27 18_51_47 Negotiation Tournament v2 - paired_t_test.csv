@@ -1,7 +1,0 @@
-High agent;Low agent;p-value;Note
-AdaptiveAgent;MiCROAgent;0.391033;
-AdaptiveAgent;TimeBasedAgent;0.225670;
-AdaptiveAgent;RandomAgent;0.001942;
-MiCROAgent;TimeBasedAgent;0.198409;
-MiCROAgent;RandomAgent;0.000088;
-TimeBasedAgent;RandomAgent;0.000824;

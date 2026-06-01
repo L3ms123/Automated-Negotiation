@@ -1,4 +1,0 @@
-Agent;Self-play utility;Is symmetric Nash equilibrium
-AdaptiveAgent_simple;0.5928;NO
-AdaptiveAgent_tuned_demanding;0.5987;YES
-AdaptiveAgent_tuned_soft;0.6109;NO

@@ -1,7 +1,0 @@
-;AdaptiveAgent_simple;AdaptiveAgent_tuned_demanding;AdaptiveAgent_tuned_soft;BalancedAdaptiveAgent_simple;BalancedAdaptiveAgent_tuned_demanding;BalancedAdaptiveAgent_tuned_soft
-AdaptiveAgent_simple;(0.594,0.594);(0.474,0.728);(0.704,0.494);(0.576,0.637);(0.466,0.752);(0.661,0.589)
-AdaptiveAgent_tuned_demanding;(0.728,0.474);(0.601,0.601);(0.745,0.465);(0.656,0.572);(0.584,0.631);(0.696,0.555)
-AdaptiveAgent_tuned_soft;(0.494,0.704);(0.465,0.745);(0.620,0.620);(0.508,0.704);(0.461,0.761);(0.611,0.632)
-BalancedAdaptiveAgent_simple;(0.637,0.576);(0.572,0.656);(0.704,0.508);(0.621,0.621);(0.509,0.705);(0.607,0.540)
-BalancedAdaptiveAgent_tuned_demanding;(0.752,0.466);(0.631,0.584);(0.761,0.461);(0.705,0.509);(0.614,0.614);(0.713,0.506)
-BalancedAdaptiveAgent_tuned_soft;(0.589,0.661);(0.555,0.696);(0.632,0.611);(0.540,0.607);(0.506,0.713);(0.590,0.590)

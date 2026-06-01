@@ -1,7 +1,0 @@
-Agent;Score;Util on Agreement;Agreement Rate;Std Err
-MiCROAgentWithReproposing;0.6365;0.6511;93.33%;0.0262
-AdaptiveAgent_tuned3.0;0.6165;0.6156;96.11%;0.0269
-AdaptiveAgent_tuned4.0;0.6130;0.6034;93.33%;0.0267
-BalancedAdaptiveAgent_tuned4.0;0.5088;0.5010;91.11%;0.0216
-BadgerAgent;0.5070;0.5345;91.67%;0.0246
-BalancedAdaptiveAgent_tuned3.0;0.4927;0.5001;91.11%;0.0227

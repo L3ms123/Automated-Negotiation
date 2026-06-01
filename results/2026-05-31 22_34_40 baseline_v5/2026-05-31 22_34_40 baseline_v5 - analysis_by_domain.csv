@@ -3,7 +3,6 @@ AdaptiveAgent_regression;0;generated_1_u1.1_strict0;0.4363;0.4009;87.50%;5;1.100
 AdaptiveAgent_tuned3.0;0;generated_1_u1.1_strict0;0.5454;0.5454;100.00%;5;1.1000;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;0;generated_1_u1.1_strict0;0.5894;0.5719;93.75%;5;1.1000;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;0;generated_1_u1.1_strict0;0.5825;0.5296;81.25%;5;1.1000;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;0;generated_1_u1.1_strict0;0.6045;0.5870;93.75%;5;1.1000;NO
 BalancedTimeBasedAgent;0;generated_1_u1.1_strict0;0.4021;0.4021;100.00%;5;1.1000;NO
 MiCROAgentWithReproposing;0;generated_1_u1.1_strict0;0.4611;0.3715;68.75%;5;1.1000;NO
 TimeBasedAgent;0;generated_1_u1.1_strict0;0.4035;0.4035;100.00%;5;1.1000;NO
@@ -11,7 +10,6 @@ AdaptiveAgent_regression;1;generated_2_u1.25_strict0;0.2515;0.2297;68.75%;5;1.21
 AdaptiveAgent_tuned3.0;1;generated_2_u1.25_strict0;0.5807;0.5807;100.00%;5;1.2171;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;1;generated_2_u1.25_strict0;0.6529;0.6445;87.50%;5;1.2171;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;1;generated_2_u1.25_strict0;0.5380;0.5127;62.50%;5;1.2171;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;1;generated_2_u1.25_strict0;0.5395;0.5142;62.50%;5;1.2171;NO
 BalancedTimeBasedAgent;1;generated_2_u1.25_strict0;0.3850;0.3850;100.00%;5;1.2171;NO
 MiCROAgentWithReproposing;1;generated_2_u1.25_strict0;0.3447;0.3025;37.50%;5;1.2171;NO
 TimeBasedAgent;1;generated_2_u1.25_strict0;0.2827;0.2793;93.75%;5;1.2171;NO
@@ -19,7 +17,6 @@ AdaptiveAgent_regression;2;generated_3_u1.5_strict0;0.4571;0.3204;62.50%;4;1.230
 AdaptiveAgent_tuned3.0;2;generated_3_u1.5_strict0;0.5354;0.4908;87.50%;4;1.2300;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;2;generated_3_u1.5_strict0;0.5458;0.5235;93.75%;4;1.2300;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;2;generated_3_u1.5_strict0;0.5487;0.5487;100.00%;4;1.2300;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;2;generated_3_u1.5_strict0;0.4816;0.3474;60.42%;4;1.2300;NO
 BalancedTimeBasedAgent;2;generated_3_u1.5_strict0;0.4882;0.4184;81.25%;4;1.2300;NO
 MiCROAgentWithReproposing;2;generated_3_u1.5_strict0;0.5451;0.4976;87.50%;4;1.2300;NO
 TimeBasedAgent;2;generated_3_u1.5_strict0;0.4910;0.4463;85.42%;4;1.2300;NO
@@ -27,7 +24,6 @@ AdaptiveAgent_regression;3;generated_4_u1.75_strict0;0.1568;0.0789;37.50%;5;1.53
 AdaptiveAgent_tuned3.0;3;generated_4_u1.75_strict0;0.7536;0.7771;89.58%;5;1.5325;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;3;generated_4_u1.75_strict0;0.7846;0.8087;89.58%;5;1.5325;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;3;generated_4_u1.75_strict0;0.7085;0.7158;91.67%;5;1.5325;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;3;generated_4_u1.75_strict0;0.6540;0.6775;81.25%;5;1.5325;NO
 BalancedTimeBasedAgent;3;generated_4_u1.75_strict0;0.4536;0.4405;87.50%;5;1.5325;NO
 MiCROAgentWithReproposing;3;generated_4_u1.75_strict0;0.5676;0.5407;68.75%;5;1.5325;NO
 TimeBasedAgent;3;generated_4_u1.75_strict0;0.4165;0.4034;87.50%;5;1.5325;NO
@@ -35,7 +31,6 @@ AdaptiveAgent_regression;4;generated_5_u2_strict0;0.2888;0.1355;31.25%;3;1.2800;
 AdaptiveAgent_tuned3.0;4;generated_5_u2_strict0;0.6735;0.6579;93.75%;3;1.2800;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;4;generated_5_u2_strict0;0.7248;0.7248;100.00%;3;1.2800;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;4;generated_5_u2_strict0;0.6494;0.6338;93.75%;3;1.2800;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;4;generated_5_u2_strict0;0.6598;0.6442;93.75%;3;1.2800;NO
 BalancedTimeBasedAgent;4;generated_5_u2_strict0;0.4456;0.4170;87.50%;3;1.2800;NO
 MiCROAgentWithReproposing;4;generated_5_u2_strict0;0.5798;0.5513;87.50%;3;1.2800;NO
 TimeBasedAgent;4;generated_5_u2_strict0;0.4456;0.4170;87.50%;3;1.2800;NO
@@ -43,7 +38,6 @@ AdaptiveAgent_regression;5;generated_6_u1.1_strict1;0.3993;0.4024;75.00%;5;1.100
 AdaptiveAgent_tuned3.0;5;generated_6_u1.1_strict1;0.5506;0.5779;93.75%;5;1.1003;YES
 AdaptiveAgent_tuned3.0_frequencyImproved;5;generated_6_u1.1_strict1;0.5769;0.5507;87.50%;5;1.1003;YES
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;5;generated_6_u1.1_strict1;0.5073;0.4551;58.33%;5;1.1003;YES
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;5;generated_6_u1.1_strict1;0.5192;0.4540;60.42%;5;1.1003;YES
 BalancedTimeBasedAgent;5;generated_6_u1.1_strict1;0.4095;0.4110;95.83%;5;1.1003;YES
 MiCROAgentWithReproposing;5;generated_6_u1.1_strict1;0.3876;0.2565;37.50%;5;1.1003;YES
 TimeBasedAgent;5;generated_6_u1.1_strict1;0.3584;0.3584;100.00%;5;1.1003;YES
@@ -51,7 +45,6 @@ AdaptiveAgent_regression;6;generated_7_u1.25_strict1;0.4455;0.4256;77.08%;4;1.25
 AdaptiveAgent_tuned3.0;6;generated_7_u1.25_strict1;0.6792;0.6792;100.00%;4;1.2501;YES
 AdaptiveAgent_tuned3.0_frequencyImproved;6;generated_7_u1.25_strict1;0.7282;0.7282;100.00%;4;1.2501;YES
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;6;generated_7_u1.25_strict1;0.6593;0.6593;100.00%;4;1.2501;YES
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;6;generated_7_u1.25_strict1;0.7218;0.6975;93.75%;4;1.2501;YES
 BalancedTimeBasedAgent;6;generated_7_u1.25_strict1;0.4115;0.4115;100.00%;4;1.2501;YES
 MiCROAgentWithReproposing;6;generated_7_u1.25_strict1;0.5459;0.5502;83.33%;4;1.2501;YES
 TimeBasedAgent;6;generated_7_u1.25_strict1;0.4126;0.4126;100.00%;4;1.2501;YES
@@ -59,7 +52,6 @@ AdaptiveAgent_regression;7;generated_8_u1.5_strict1;0.4088;0.3361;68.75%;4;1.500
 AdaptiveAgent_tuned3.0;7;generated_8_u1.5_strict1;0.6933;0.6933;100.00%;4;1.5001;YES
 AdaptiveAgent_tuned3.0_frequencyImproved;7;generated_8_u1.5_strict1;0.8090;0.8090;100.00%;4;1.5001;YES
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;7;generated_8_u1.5_strict1;0.7853;0.7853;100.00%;4;1.5001;YES
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;7;generated_8_u1.5_strict1;0.7897;0.7897;100.00%;4;1.5001;YES
 BalancedTimeBasedAgent;7;generated_8_u1.5_strict1;0.5562;0.5514;93.75%;4;1.5001;YES
 MiCROAgentWithReproposing;7;generated_8_u1.5_strict1;0.7108;0.6897;93.75%;4;1.5001;YES
 TimeBasedAgent;7;generated_8_u1.5_strict1;0.5689;0.5641;93.75%;4;1.5001;YES
@@ -67,7 +59,6 @@ AdaptiveAgent_regression;8;generated_9_u1.75_strict1;0.7168;0.7078;93.75%;4;1.74
 AdaptiveAgent_tuned3.0;8;generated_9_u1.75_strict1;0.8124;0.8124;100.00%;4;1.7498;YES
 AdaptiveAgent_tuned3.0_frequencyImproved;8;generated_9_u1.75_strict1;0.9112;0.9112;100.00%;4;1.7498;YES
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;8;generated_9_u1.75_strict1;0.9103;0.9103;100.00%;4;1.7498;YES
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;8;generated_9_u1.75_strict1;0.9101;0.9101;100.00%;4;1.7498;YES
 BalancedTimeBasedAgent;8;generated_9_u1.75_strict1;0.6515;0.6515;100.00%;4;1.7498;YES
 MiCROAgentWithReproposing;8;generated_9_u1.75_strict1;0.8208;0.8195;93.75%;4;1.7498;YES
 TimeBasedAgent;8;generated_9_u1.75_strict1;0.6515;0.6515;100.00%;4;1.7498;YES
@@ -75,7 +66,6 @@ AdaptiveAgent_regression;9;generated_10_u2_strict1;1.0000;1.0000;100.00%;4;2.000
 AdaptiveAgent_tuned3.0;9;generated_10_u2_strict1;1.0000;1.0000;100.00%;4;2.0000;YES
 AdaptiveAgent_tuned3.0_frequencyImproved;9;generated_10_u2_strict1;1.0000;1.0000;100.00%;4;2.0000;YES
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;9;generated_10_u2_strict1;1.0000;1.0000;100.00%;4;2.0000;YES
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;9;generated_10_u2_strict1;1.0000;1.0000;100.00%;4;2.0000;YES
 BalancedTimeBasedAgent;9;generated_10_u2_strict1;1.0000;1.0000;100.00%;4;2.0000;YES
 MiCROAgentWithReproposing;9;generated_10_u2_strict1;1.0000;1.0000;100.00%;4;2.0000;YES
 TimeBasedAgent;9;generated_10_u2_strict1;1.0000;1.0000;100.00%;4;2.0000;YES
@@ -83,7 +73,6 @@ AdaptiveAgent_regression;10;generated_11_u1.1_strict0;0.3498;0.3449;83.33%;5;1.0
 AdaptiveAgent_tuned3.0;10;generated_11_u1.1_strict0;0.5301;0.5301;100.00%;5;1.0992;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;10;generated_11_u1.1_strict0;0.6156;0.5960;87.50%;5;1.0992;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;10;generated_11_u1.1_strict0;0.4704;0.4109;56.25%;5;1.0992;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;10;generated_11_u1.1_strict0;0.4743;0.4149;56.25%;5;1.0992;NO
 BalancedTimeBasedAgent;10;generated_11_u1.1_strict0;0.3753;0.3371;87.50%;5;1.0992;NO
 MiCROAgentWithReproposing;10;generated_11_u1.1_strict0;0.3638;0.2656;37.50%;5;1.0992;NO
 TimeBasedAgent;10;generated_11_u1.1_strict0;0.3232;0.3232;100.00%;5;1.0992;NO
@@ -91,7 +80,6 @@ AdaptiveAgent_regression;11;generated_12_u1.25_strict0;0.2893;0.1943;45.83%;5;1.
 AdaptiveAgent_tuned3.0;11;generated_12_u1.25_strict0;0.5850;0.5648;93.75%;5;1.2503;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;11;generated_12_u1.25_strict0;0.6431;0.6234;85.42%;5;1.2503;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;11;generated_12_u1.25_strict0;0.5801;0.5609;70.83%;5;1.2503;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;11;generated_12_u1.25_strict0;0.5418;0.5034;60.42%;5;1.2503;NO
 BalancedTimeBasedAgent;11;generated_12_u1.25_strict0;0.4290;0.4290;100.00%;5;1.2503;NO
 MiCROAgentWithReproposing;11;generated_12_u1.25_strict0;0.3548;0.2407;31.25%;5;1.2503;NO
 TimeBasedAgent;11;generated_12_u1.25_strict0;0.3518;0.3294;87.50%;5;1.2503;NO
@@ -99,7 +87,6 @@ AdaptiveAgent_regression;12;generated_13_u1.5_strict0;0.2550;0.1386;37.50%;4;1.4
 AdaptiveAgent_tuned3.0;12;generated_13_u1.5_strict0;0.7707;0.7707;100.00%;4;1.4308;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;12;generated_13_u1.5_strict0;0.8174;0.8174;100.00%;4;1.4308;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;12;generated_13_u1.5_strict0;0.6800;0.6570;93.75%;4;1.4308;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;12;generated_13_u1.5_strict0;0.6800;0.6570;93.75%;4;1.4308;NO
 BalancedTimeBasedAgent;12;generated_13_u1.5_strict0;0.4505;0.4234;87.50%;4;1.4308;NO
 MiCROAgentWithReproposing;12;generated_13_u1.5_strict0;0.6378;0.6107;87.50%;4;1.4308;NO
 TimeBasedAgent;12;generated_13_u1.5_strict0;0.4505;0.4234;87.50%;4;1.4308;NO
@@ -107,7 +94,6 @@ AdaptiveAgent_regression;13;generated_14_u1.75_strict0;0.3776;0.2259;39.58%;5;1.
 AdaptiveAgent_tuned3.0;13;generated_14_u1.75_strict0;0.8407;0.8407;100.00%;5;1.5033;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;13;generated_14_u1.75_strict0;0.8407;0.8407;100.00%;5;1.5033;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;13;generated_14_u1.75_strict0;0.7309;0.7064;93.75%;5;1.5033;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;13;generated_14_u1.75_strict0;0.7271;0.7026;93.75%;5;1.5033;NO
 BalancedTimeBasedAgent;13;generated_14_u1.75_strict0;0.5539;0.5141;87.50%;5;1.5033;NO
 MiCROAgentWithReproposing;13;generated_14_u1.75_strict0;0.7356;0.7331;89.58%;5;1.5033;NO
 TimeBasedAgent;13;generated_14_u1.75_strict0;0.5539;0.5141;87.50%;5;1.5033;NO
@@ -115,7 +101,6 @@ AdaptiveAgent_regression;14;generated_15_u2_strict0;0.4063;0.1859;31.25%;3;1.402
 AdaptiveAgent_tuned3.0;14;generated_15_u2_strict0;0.7032;0.6875;93.75%;3;1.4022;NO
 AdaptiveAgent_tuned3.0_frequencyImproved;14;generated_15_u2_strict0;0.7217;0.7176;91.67%;3;1.4022;NO
 BalancedAdaptiveAgent_tuned2.0_frequencyImproved;14;generated_15_u2_strict0;0.6830;0.6673;93.75%;3;1.4022;NO
-BalancedAdaptiveAgent_tuned3.0_frequencyImproved;14;generated_15_u2_strict0;0.6830;0.6673;93.75%;3;1.4022;NO
 BalancedTimeBasedAgent;14;generated_15_u2_strict0;0.5535;0.5152;87.50%;3;1.4022;NO
 MiCROAgentWithReproposing;14;generated_15_u2_strict0;0.6753;0.6574;91.67%;3;1.4022;NO
 TimeBasedAgent;14;generated_15_u2_strict0;0.5535;0.5152;87.50%;3;1.4022;NO

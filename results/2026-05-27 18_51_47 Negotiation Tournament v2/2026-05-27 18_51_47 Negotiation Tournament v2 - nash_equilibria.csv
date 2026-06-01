@@ -1,5 +1,0 @@
-Agent;Self-play utility;Is symmetric Nash equilibrium
-AdaptiveAgent;0.5587;NO
-MiCROAgent;0.7825;YES
-RandomAgent;0.6150;NO
-TimeBasedAgent;0.7825;NO
