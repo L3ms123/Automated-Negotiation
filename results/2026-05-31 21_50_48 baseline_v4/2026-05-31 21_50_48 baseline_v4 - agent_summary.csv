@@ -1,0 +1,8 @@
+Agent;Score;Util on Agreement;Agreement Rate;Std Err
+AdaptiveAgent_tuned3.0_frequencyImproved;0.7388;0.7303;93.97%;0.0160
+AdaptiveAgent_tuned3.0;0.6985;0.6990;97.46%;0.0172
+BalancedAdaptiveAgent_tuned2.0_frequencyImproved;0.6844;0.6682;87.62%;0.0187
+MiCROAgentWithReproposing;0.5932;0.5579;74.29%;0.0200
+BalancedTimeBasedAgent;0.5186;0.5038;93.65%;0.0162
+TimeBasedAgent;0.4976;0.4823;92.86%;0.0179
+AdaptiveAgent_regression;0.4241;0.3492;61.11%;0.0211
