@@ -1,0 +1,9 @@
+;AdaptiveAgent_regression;AdaptiveAgent_tuned3.0;AdaptiveAgent_tuned3.0_frequencyImproved;BalancedAdaptiveAgent_tuned2.0_frequencyImproved;BalancedAdaptiveAgent_tuned3.0_frequencyImproved;BalancedTimeBasedAgent;MiCROAgentWithReproposing;TimeBasedAgent
+AdaptiveAgent_regression;(0.353,0.353);(0.368,0.836);(0.389,0.854);(0.374,0.722);(0.364,0.702);(0.591,0.373);(0.336,0.344);(0.552,0.318)
+AdaptiveAgent_tuned3.0;(0.836,0.368);(0.607,0.607);(0.519,0.758);(0.641,0.655);(0.586,0.665);(0.848,0.432);(0.564,0.697);(0.870,0.400)
+AdaptiveAgent_tuned3.0_frequencyImproved;(0.854,0.389);(0.758,0.519);(0.665,0.665);(0.678,0.623);(0.671,0.637);(0.849,0.431);(0.503,0.535);(0.869,0.401)
+BalancedAdaptiveAgent_tuned2.0_frequencyImproved;(0.722,0.374);(0.655,0.641);(0.623,0.678);(0.564,0.564);(0.549,0.579);(0.822,0.421);(0.546,0.558);(0.871,0.399)
+BalancedAdaptiveAgent_tuned3.0_frequencyImproved;(0.702,0.364);(0.665,0.586);(0.637,0.671);(0.579,0.549);(0.546,0.546);(0.822,0.411);(0.513,0.520);(0.862,0.393)
+BalancedTimeBasedAgent;(0.373,0.591);(0.432,0.848);(0.431,0.849);(0.421,0.822);(0.411,0.822);(0.671,0.671);(0.622,0.716);(0.672,0.670)
+MiCROAgentWithReproposing;(0.344,0.336);(0.697,0.564);(0.535,0.503);(0.558,0.546);(0.520,0.513);(0.716,0.622);(0.562,0.562);(0.725,0.622)
+TimeBasedAgent;(0.318,0.552);(0.400,0.870);(0.401,0.869);(0.399,0.871);(0.393,0.862);(0.670,0.672);(0.622,0.725);(0.671,0.671)
