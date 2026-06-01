@@ -28,18 +28,17 @@ from tournament_v2 import AgentConfig, DomainEntry, run_tournament_v2
 # Run configuration: edit this section for each experiment.
 # ---------------------------------------------------------------------------
 
-RUN_LABEL = "baseline_short"
+RUN_LABEL = "baseline_v5"
 NUM_REPETITIONS = 3
 DEADLINE = 10
 MAX_ROUNDS = float("inf")
 TOURNAMENT_SEED = None
 RUN_ANALYSIS = True
-NUM_GENERATED_DOMAINS = 5
+NUM_GENERATED_DOMAINS = 15
 
 
 # Comment out, duplicate, or edit these lines to choose the tournament agents.
 AGENT_CONFIGS: list[AgentConfig] = [
-    # new agent
     make_adaptive_agent(
         name='AdaptiveAgent_tuned3.0_frequencyImproved',
         init_value=1.0,
@@ -55,6 +54,15 @@ AGENT_CONFIGS: list[AgentConfig] = [
         concession_param=0.5,
         opponent_utility_model="frequency_improved",
         opponent_strategy_model="tuned_2.0"
+    ),
+    # new agent
+    make_balanced_adaptive_agent(
+        name='BalancedAdaptiveAgent_tuned3.0_frequencyImproved',
+        init_value=1.0,
+        minimum_target_value=0.45,
+        concession_param=0.5,
+        opponent_utility_model="frequency_improved",
+        opponent_strategy_model="tuned_3.0"
     ),
     # make_balanced_adaptive_agent(
     #     name="BalancedAdaptiveAgent_tuned2.0_frequencyImproved",
